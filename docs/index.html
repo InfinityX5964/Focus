@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100f13">
+  <meta name="description" content="Focus is a beautifully customizable Pomodoro timer for Windows. Build a rhythm, protect your attention, and see your progress.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Focus — Make time for what matters">
+  <meta property="og:description" content="A thoughtful Pomodoro timer for Windows. Find your rhythm, stay in the flow.">
+  <meta property="og:image" content="assets/focus-main.webp">
+  <title>Focus — Make time for what matters</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/focus-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#0e0d11;
+      --panel:#161419;
+      --panel2:#1c1920;
+      --line:rgba(255,255,255,.09);
+      --muted:#a49ba4;
+      --text:#f7f1f3;
+      --coral:#ff777b;
+      --pink:#ff9b91;
+      --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:'DM Sans',sans-serif;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+
+    /* Crisp multi-stop studio gradient + subtle precision grid */
+    .ambient{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      pointer-events:none;
+      background:
+        radial-gradient(ellipse 900px 650px at 4% 8%, rgba(255,119,123,.18) 0%, rgba(255,119,123,.07) 35%, transparent 68%),
+        radial-gradient(ellipse 760px 580px at 100% 28%, rgba(255,104,116,.10) 0%, transparent 66%),
+        linear-gradient(132deg,#17131a 0%,#121015 48%,#0b0a0e 100%);
+    }
+    
+
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}
+    .brand{display:flex;align-items:center;gap:11px;font:800 19px Manrope,sans-serif;letter-spacing:-.7px}
+    .brand img{width:36px;height:36px;border-radius:11px;box-shadow:0 0 24px rgba(255,102,102,.2)}
+    .navlinks{display:flex;align-items:center;gap:32px;color:#b7afb8;font-size:13px}
+    .navlinks a:hover,.footer a:hover{color:#fff}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:12px 19px;font-weight:700;font-size:13px;transition:.2s ease}
+    .nav-cta{border:1px solid var(--line);background:rgba(255,255,255,.04)}
+    .nav-cta:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+    .btn-primary{color:#251316;background:linear-gradient(135deg,#ffaaa0,#ff727b);box-shadow:0 8px 30px rgba(255,105,120,.22)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(255,105,120,.32)}
+    .btn-ghost{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#f5eef1}
+    .btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+
+    .hero{padding:90px 0 92px;display:grid;grid-template-columns:1fr 1.02fr;gap:64px;align-items:center;min-height:660px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(255,137,131,.22);background:rgba(255,137,131,.06);border-radius:999px;color:#ffaaa5;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+    .pulse{width:6px;height:6px;background:#ff8588;border-radius:50%;box-shadow:0 0 10px #ff8588}
+    .hero h1{font:800 clamp(48px,6.4vw,78px)/1.05 Manrope,sans-serif;letter-spacing:-5px;margin:24px 0 20px}
+    .hero h1 span{background:linear-gradient(100deg,#fff 5%,#ffb2a5 48%,#ff737e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{max-width:500px;color:#b7afb8;font-size:17px;line-height:1.8;margin:0 0 30px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .micro{display:flex;gap:20px;align-items:center;margin-top:26px;color:#827b84;font-size:11px}
+    .micro span{display:flex;align-items:center;gap:7px}
+    .micro b{color:#d7cfd5;font-weight:600}
+
+    .visual{position:relative;min-width:0}
+    .glow{position:absolute;inset:10% 8%;background:radial-gradient(circle, rgba(255,104,124,.18), transparent 70%);border-radius:50%;pointer-events:none}
+    .app-frame{position:relative;padding:10px;border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 35%,rgba(255,146,146,.12));border:1px solid rgba(255,255,255,.15);box-shadow:0 36px 90px rgba(0,0,0,.65);transform:perspective(1200px) rotateY(-5deg) rotateX(2deg)}
+    .app-frame img{display:block;width:100%;height:auto;border-radius:17px;border:1px solid rgba(255,255,255,.10)}
+    .float-chip{position:absolute;padding:12px 15px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(24,21,28,.88);backdrop-filter:blur(16px);box-shadow:0 15px 35px rgba(0,0,0,.45);font-size:11px;color:#bdb4bd}
+    .float-chip strong{display:block;color:#fff;font-size:14px}
+    .chip-one{right:-35px;top:16%}
+    .chip-two{left:-40px;bottom:13%}
+    .chip-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff8383;margin-right:6px}
+
+    .demo-shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center;padding:30px;border:1px solid rgba(255,255,255,.11);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 30px 80px rgba(0,0,0,.28)}
+    .demo-copy h2{font:750 34px/1.15 Manrope;letter-spacing:-1.3px;margin:13px 0}
+    .demo-copy p{font-size:13px;line-height:1.8;color:#a9a0aa;max-width:370px}
+    .demo-note{display:flex;align-items:center;gap:8px;margin-top:18px;color:#8e8790;font-size:11px}
+    .demo-card{padding:25px 24px 22px;border:1px solid rgba(255,255,255,.13);border-radius:20px;background:radial-gradient(circle at 50% 0%,rgba(255,126,126,.13),transparent 58%),#111015;box-shadow:inset 0 1px rgba(255,255,255,.07)}
+    .demo-head{display:flex;align-items:center;justify-content:space-between;color:#a8a0aa;font-size:11px}
+    .demo-live{display:flex;align-items:center;gap:7px;color:#ffaaa5;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:9px}
+    .demo-live:before{content:'';width:6px;height:6px;border-radius:50%;background:#ff8c88;box-shadow:0 0 12px #ff8c88}
+    .demo-time{font:300 clamp(54px,7vw,76px)/1.1 'Segoe UI Variable Display',Inter,sans-serif;letter-spacing:-4px;text-align:center;margin:23px 0 17px;font-variant-numeric:tabular-nums}
+    .demo-track{height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+    .demo-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffaaa0,#ff6f78);border-radius:9px;transition:width .25s linear}
+    .demo-modes{display:flex;justify-content:center;gap:7px;margin:20px 0 17px}
+    .demo-modes button{padding:8px 13px;border:1px solid transparent;border-radius:999px;color:#aaa2ad;font-size:11px;transition:.2s}
+    .demo-modes button.active{color:#fff;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.13)}
+    .demo-controls{display:flex;justify-content:center;gap:9px}
+    .demo-controls button{min-width:90px;padding:10px 15px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);font-size:11px;color:#eee}
+    .demo-controls button.primary{background:linear-gradient(135deg,#ffaaa0,#ff727b);color:#241316;border:0;font-weight:800}
+    .demo-status{text-align:center;color:#8e8790;font-size:10px;margin-top:15px;min-height:14px}
+    .browser-try{background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018)),radial-gradient(ellipse at 85% 40%,rgba(255,116,124,.10),transparent 55%);border-color:rgba(255,255,255,.13)}
+    .browser-preview{display:flex;flex-direction:column;align-items:center;gap:18px}.preview-window{width:min(100%,390px);padding:9px;border:1px solid rgba(255,255,255,.15);border-radius:18px;background:linear-gradient(145deg,#242027,#141217);box-shadow:0 24px 55px rgba(0,0,0,.45),inset 0 1px rgba(255,255,255,.09)}.preview-top{height:20px;display:flex;align-items:center;gap:5px;color:#bcb3bd;font-size:10px}.preview-top span{width:6px;height:6px;border-radius:50%;background:#ff8585}.preview-top b{margin:auto;font-weight:500}.preview-content{padding:24px 12px 18px;border-radius:12px;background:radial-gradient(ellipse at 50% 0%,rgba(255,117,122,.12),transparent 65%),#17151a;text-align:center}.preview-ring{width:172px;height:172px;margin:auto;border:5px solid rgba(255,255,255,.09);border-right-color:#ff777b;border-top-color:#ffaaa0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}.preview-ring strong{font-size:35px;font-weight:300;letter-spacing:-2px}.preview-ring small{font-size:9px;letter-spacing:1.5px;color:#ffaaa5}.preview-bars{display:flex;justify-content:center;gap:7px;margin:20px}.preview-bars i{height:4px;width:22px;border-radius:4px;background:rgba(255,255,255,.18)}.preview-bars i:first-child{background:#ff777b}.preview-controls{display:flex;justify-content:center;align-items:center;gap:24px;color:#b8afb8}.preview-controls b{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffaaa0,#ff727b);color:#241316}.app-preview-modal{position:fixed;inset:0;z-index:50;display:none;padding:24px;background:rgba(5,4,8,.78);backdrop-filter:blur(16px)}.app-preview-modal.open{display:grid;place-items:center}.app-preview-dialog{width:min(1180px,100%);height:min(850px,92vh);border:1px solid rgba(255,255,255,.17);border-radius:18px;overflow:hidden;background:#17151a;box-shadow:0 35px 100px rgba(0,0,0,.65);display:flex;flex-direction:column}.app-preview-bar{height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,255,255,.045);font-size:12px}.app-preview-bar button{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.08);color:#fff}.app-preview-dialog iframe{border:0;width:100%;height:100%;background:#17151a}@media(max-width:700px){.browser-try{grid-template-columns:1fr}.app-preview-modal{padding:8px}.app-preview-dialog{height:96vh}}
+    .section{padding:88px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 42px}
+    .kicker{color:#ff9694;text-transform:uppercase;font-size:10px;letter-spacing:2px;font-weight:700}
+    .section h2{font:750 clamp(30px,4vw,43px)/1.15 Manrope,sans-serif;letter-spacing:-1.8px;margin:12px 0}
+    .section-head p{color:var(--muted);font-size:14px;margin:0}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .feature{padding:25px 24px 27px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.015));min-height:194px;transition:.25s}
+    .feature:hover{transform:translateY(-4px);border-color:rgba(255,153,153,.32);background:linear-gradient(145deg,rgba(255,142,142,.06),rgba(255,255,255,.02))}
+    .iconbox{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,131,131,.11);border:1px solid rgba(255,131,131,.20);color:#ffaaa5;margin-bottom:19px}
+    .iconbox svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .feature h3{font:700 15px Manrope;margin:0 0 8px}
+    .feature p{font-size:12px;line-height:1.7;color:#a79ea8;margin:0}
+
+    .showcase{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;padding:30px 0 20px}
+    .showcase.reverse .show-img{order:2}
+    .show-copy h2{font:750 38px/1.15 Manrope;letter-spacing:-1.5px;margin:13px 0}
+    .show-copy p{color:#a9a0aa;font-size:14px;line-height:1.85}
+    .ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:11px;color:#d8d0d6;font-size:12px}
+    .ticks li:before{content:'✓';color:#ff9995;margin-right:10px;font-weight:800}
+    .show-img{padding:12px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.015));box-shadow:0 28px 70px rgba(0,0,0,.45)}
+    .show-img img{width:100%;height:auto;display:block;border-radius:13px;border:1px solid rgba(255,255,255,.08)}
+
+    .quote{padding:50px 30px;text-align:center;border:1px solid rgba(255,141,141,.16);border-radius:22px;background:linear-gradient(180deg,rgba(255,133,133,.06) 0%,rgba(22,20,25,.92) 70%)}
+    .quote h2{font:750 32px Manrope;letter-spacing:-1px;margin:0 0 12px}
+    .quote p{color:#aaa1ab;font-size:13px;margin:0 auto 23px;max-width:480px}
+    .footer{padding:36px 0 42px;border-top:1px solid rgba(255,255,255,.08);color:#8f8791;font-size:11px}
+    .footrow{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .footbrand{display:flex;align-items:center;gap:9px;color:#e8e0e6;font:700 13px Manrope}
+    .footbrand img{width:25px;height:25px;border-radius:7px}
+    .footlinks{display:flex;gap:22px}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;gap:50px;padding:70px 0}
+      .hero-text{text-align:center}
+      .hero-copy{margin-left:auto;margin-right:auto}
+      .actions,.micro{justify-content:center}
+      .visual{width:min(600px,90%);margin:auto}
+      .hero h1{letter-spacing:-3px}
+      .showcase{gap:30px}
+      .chip-one{right:-18px}
+      .chip-two{left:-18px}
+    }
+    @media(max-width:650px){
+      .wrap{width:min(100% - 32px,var(--max))}
+      .nav{height:68px}
+      .navlinks{gap:15px}
+      .navlinks a:not(.nav-cta){display:none}
+      .nav-cta{padding:10px 14px}
+      .hero{padding:58px 0 70px;min-height:0}
+      .hero h1{font-size:51px;letter-spacing:-3px}
+      .hero-copy{font-size:15px}
+      .micro{gap:12px;flex-wrap:wrap}
+      .app-frame{transform:none;padding:6px;border-radius:17px}
+      .app-frame img{border-radius:12px}
+      .float-chip{padding:9px 11px}
+      .chip-one{right:-13px;top:9%}
+      .chip-two{left:-12px;bottom:7%}
+      .section{padding:65px 0}
+      .feature-grid{grid-template-columns:1fr 1fr;gap:10px}
+      .feature{padding:19px 17px;min-height:190px}
+      .showcase{grid-template-columns:1fr;gap:25px;padding:15px 0 35px}
+      .demo-shell{grid-template-columns:1fr;gap:25px;padding:22px}
+      .demo-copy h2{font-size:30px}
+      .showcase.reverse .show-img{order:0}
+      .show-copy h2{font-size:32px}
+      .quote{padding:38px 20px}
+      .quote h2{font-size:26px}
+      .footrow{align-items:flex-start;flex-direction:column}
+      .footlinks{gap:18px}
+    }
+    @media(max-width:390px){
+      .feature-grid{grid-template-columns:1fr}
+      .hero h1{font-size:44px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+<div class="ambient"></div>
+<header class="wrap nav">
+  <a class="brand" href="#top"><img src="assets/focus-logo.png" alt="Focus logo">Focus</a>
+  <nav class="navlinks" aria-label="Main navigation"><a href="#features">Features</a><a href="#try">Try in browser</a><a href="#experience">Experience</a><a href="https://github.com/InfinityX5964/Focus">GitHub</a><a class="nav-cta" href="https://github.com/InfinityX5964/Focus/releases">Download <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="top">
+  <section class="wrap hero">
+    <div class="hero-text">
+      <div class="eyebrow"><i class="pulse"></i> A calmer way to get things done</div>
+      <h1>Make time for<br><span>what matters.</span></h1>
+      <p class="hero-copy">Find your rhythm. Protect your attention. Focus is a thoughtfully crafted Pomodoro timer for Windows that makes deep work feel a little more natural.</p>
+      <div class="actions"><a class="btn btn-primary" href="https://github.com/InfinityX5964/Focus/releases">↓ &nbsp; Download for Windows</a><a class="btn btn-ghost" href="#try">Try in browser ↗</a><a class="btn btn-ghost" href="https://github.com/InfinityX5964/Focus">Explore the source ↗</a></div>
+      <div class="micro"><span>◈ <b>Windows 10 / 11</b></span><span>✳ <b>Free & open source</b></span><span>⌘ <b>Built with Tauri 2</b></span></div>
+    </div>
+    <div class="visual"><div class="glow"></div><div class="app-frame"><img src="assets/focus-main.webp" alt="Focus desktop app with a coral circular 25 minute Pomodoro timer, session tabs, playback controls and task list"></div><div class="float-chip chip-one"><span class="chip-dot"></span> Your next session<strong>25:00 · Focus</strong></div><div class="float-chip chip-two">✦ &nbsp; Small steps, steady progress<strong>One session at a time.</strong></div></div>
+  </section>
+  <section class="section" id="features"><div class="wrap"><div class="section-head reveal"><div class="kicker">Everything in its rhythm</div><h2>Less managing. More doing.</h2><p>A focused workspace with the tools you need, and none of the noise you don't.</p></div>
+    <div class="feature-grid">
+      <article class="feature reveal"><div class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>A timer that feels right</h3><p>Focus, short breaks and long breaks, with flexible durations, session cycles and automatic progression.</p></article>
+      <article class="feature reveal"><div class="iconbox"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><h3>Tasks with purpose</h3><p>Keep the next thing visible, choose what you're working on and connect sessions to meaningful work.</p></article>
+      <article class="feature reveal"><div class="iconbox"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></svg></div><h3>Progress you can see</h3><p>Daily goals, focus time, streaks, activity history and task breakdowns help you notice your momentum.</p></article>
+      <article class="feature reveal"><div class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4zM17 9a5 5 0 0 1 0 6M19 5a10 10 0 0 1 0 14"/></svg></div><h3>Your focus soundtrack</h3><p>Optional ticking, completion chimes and ambient audio let you shape the atmosphere around a session.</p></article>
+      <article class="feature reveal"><div class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 9h8"/></svg></div><h3>Stay in view, not in the way</h3><p>Keep a compact always-on-top timer nearby with a featured glass card, segmented rail, minimal and pill layouts.</p></article>
+      <article class="feature reveal"><div class="iconbox"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="5"/></svg></div><h3>Make it yours</h3><p>Adjust accent colors, glass blur, opacity, ambient effects, window behavior and timer preferences.</p></article>
+    </div>
+  </div></section>
+  <section class="section" id="try"><div class="wrap demo-shell browser-try">
+    <div class="demo-copy"><div class="kicker">Explore Focus</div><h2>Try the app.<br>Right here.</h2><p>Open the actual Focus interface in your browser. Explore the timer, settings, float layouts and visual customizations without installing the desktop app.</p><div class="demo-note">✦ &nbsp; Interactive preview · Runs locally in this browser</div></div>
+    <div class="browser-preview"><div class="preview-window"><div class="preview-top"><span></span><span></span><span></span><b>Focus</b></div><div class="preview-content"><div class="preview-ring"><strong>25:00</strong><small>FOCUS</small></div><div class="preview-bars"><i></i><i></i><i></i></div><div class="preview-controls"><span>↺</span><b>▶</b><span>↪</span></div></div></div><button class="btn btn-primary" id="open-browser-app" type="button">Try in Browser&nbsp; ↗</button></div>
+  </div></section>
+  <div class="app-preview-modal" id="app-preview-modal" aria-hidden="true"><div class="app-preview-dialog"><div class="app-preview-bar"><strong>Focus · Browser Preview</strong><button type="button" id="close-browser-app" aria-label="Close preview">✕</button></div><iframe id="app-preview-frame" title="Focus app browser preview" src="about:blank" loading="lazy"></iframe></div></div>
+  <section class="section" id="experience"><div class="wrap">
+    <div class="showcase"><div class="show-copy reveal"><div class="kicker">01 / Find your flow</div><h2>A little structure.<br>A lot more clarity.</h2><p>Set a focus interval, pick a task and let the timer do the bookkeeping. When it's time to pause, take a proper break and come back ready for the next round.</p><ul class="ticks"><li>Three session modes, ready when you are</li><li>Task list and distraction tracking</li><li>Optional notifications and sound cues</li></ul></div><div class="show-img reveal"><img src="assets/focus-main.webp" alt="The main Focus timer interface"></div></div>
+    <div class="showcase reverse"><div class="show-copy reveal"><div class="kicker">02 / Your work, in perspective</div><h2>Progress that adds up.</h2><p>Look beyond the countdown. Focus keeps a local record of your sessions so you can understand where your time goes and celebrate the consistency you're building.</p><ul class="ticks"><li>Daily goals, totals and streaks</li><li>Session history and task insights</li><li>Export your history as JSON or CSV</li></ul></div><div class="show-img reveal"><img src="assets/focus-progress.png" alt="Focus Progress dashboard showing daily sessions, total focus time, streak, completed tasks, session chart, and 28-day consistency grid"></div></div>
+  </div></section>
+  <section class="wrap section"><div class="quote reveal"><div class="kicker">Make room for deep work</div><h2>One thing. One session. Right now.</h2><p>Bring your attention back to what matters, then give yourself permission to rest.</p><a class="btn btn-primary" href="https://github.com/InfinityX5964/Focus/releases">Get Focus for Windows&nbsp; ↓</a></div></section>
+</main>
+<footer class="footer"><div class="wrap footrow"><a class="footbrand" href="#top"><img src="assets/focus-logo.png" alt="">Focus <span style="font-weight:400;color:#807781">· Make time for what matters.</span></a><div class="footlinks"><a href="https://github.com/InfinityX5964/Focus">Source code</a><a href="https://github.com/InfinityX5964/Focus/issues">Report an issue</a><a href="https://github.com/InfinityX5964/Focus/releases">Releases</a></div><span>Created by <a href="https://github.com/InfinityX5964" target="_blank" rel="noopener">InfinityX</a> · © 2026 Focus</span></div></footer>
+<script>
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  const previewModal=document.getElementById('app-preview-modal');
+  document.getElementById('open-browser-app').addEventListener('click',()=>{
+    const frame=document.getElementById('app-preview-frame');
+    if(frame.src==='about:blank')frame.src='app-preview.html?preview=1';
+    previewModal.classList.add('open');previewModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  });
+  const closePreview=()=>{previewModal.classList.remove('open');previewModal.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+  document.getElementById('close-browser-app').addEventListener('click',closePreview);
+  previewModal.addEventListener('click',e=>{if(e.target===previewModal)closePreview()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&previewModal.classList.contains('open'))closePreview()});
+</script>
+</body>
+</html>
