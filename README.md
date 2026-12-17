@@ -2,7 +2,7 @@
   <img src="src-tauri/icons/icon.png" width="88" alt="Focus app icon" />
   <h1>Focus</h1>
   <p><strong>A customizable Pomodoro timer for Windows.</strong></p>
-  <p><a href="https://infinityx5964.github.io/PomodoroTimer/">Visit the website ↗</a></p>
+  <p><a href="https://infinityx5964.github.io/Focus/">Visit the website ↗</a></p>
   <p>Stay in the flow with a beautifully minimal timer, thoughtful break tools, detailed progress tracking, and a floating always-on-top mode.</p>
   <p>
     <img src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4?style=flat-square&logo=windows" alt="Windows 10 and 11" />
