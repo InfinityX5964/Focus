@@ -15,14 +15,6 @@
   <img src="docs/screenshots/focus-main.webp" width="440" alt="Focus Pomodoro timer showing the focus session, circular progress ring, playback controls, and task list" />
 </p>
 
-## Website
-
-The product website lives in [`docs/`](docs/) and is deployed automatically with GitHub Pages whenever the `docs/` directory changes on `main`. After enabling GitHub Pages with **GitHub Actions** as the build and deployment source in the repository settings, it will be available at:
-
-**https://infinityx5964.github.io/PomodoroTimer/**
-
-The site includes a responsive product landing page, feature showcase, application screenshots, an interactive browser timer demo, download and source links, social preview metadata, and the project favicon/logo. The supplied Focus icon is also used for the desktop application icons.
-
 ## Overview
 
 Focus is a desktop Pomodoro timer built with a custom HTML, CSS, and JavaScript interface, packaged as a native Windows application using Tauri 2 and Rust. Its dark glass interface is designed to stay out of the way while giving you control over how you work and take breaks.
