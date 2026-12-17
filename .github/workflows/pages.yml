@@ -32,7 +32,7 @@ jobs:
       - name: Include browser app preview
         run: cp src/index.html docs/app-preview.html
       - name: Upload website
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: docs
       - name: Deploy
