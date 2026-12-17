@@ -75,9 +75,9 @@ Focus is a desktop Pomodoro timer built with a custom HTML, CSS, and JavaScript 
 
 Download the latest Windows installer from the repository's **[Releases](../../releases)** page when a release is available.
 
-### Run from source
+### For building the executable yourself
 
-#### Requirements [For building the executable yourself]
+#### Requirements 
 
 - Windows 10 or Windows 11.
 - [Node.js](https://nodejs.org/) (LTS recommended).
@@ -85,7 +85,7 @@ Download the latest Windows installer from the repository's **[Releases](../../r
 - Microsoft C++ Build Tools with the MSVC toolchain.
 - WebView2 Runtime (normally included with supported Windows installations).
 
-### Setup
+#### Setup
 
 ```powershell
 git clone https://github.com/InfinityX5964/PomodoroTimer.git
